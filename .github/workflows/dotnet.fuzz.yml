@@ -19,6 +19,9 @@ on:
 permissions:
   contents: read
 
+env:
+  RestoreLockedMode: true
+
 jobs:
   fuzz:
     runs-on: ubuntu-latest
