@@ -223,9 +223,12 @@ public sealed partial class LexerFuzzTests
                 var lexer = new Lexer([.. c.Match.Select(e => e.Pattern)]);
                 var warmup = CountTokens(lexer, c.Input);
 
+                // A GC inside the window moves the thread's allocation count without any allocation, so the window forbids one.
+                Assert.True(GC.TryStartNoGCRegion(1 << 20));
                 var before = GC.GetAllocatedBytesForCurrentThread();
                 var count = CountTokens(lexer, c.Input);
                 var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+                GC.EndNoGCRegion();
 
                 Assert.Equal(warmup, count);
                 Assert.Equal(0, allocated);

@@ -177,9 +177,10 @@ public sealed class Parser(Lexer lexer)
     }
 
     // The literal is unsigned, so parse its magnitude as long: -2147483648 is in range, 2147483648 is not.
-    private static int ParseInteger(ReadOnlySpan<char> digits, bool negative, int offset) =>
+    // Negate as double, because an integer has no negative zero.
+    private static double ParseInteger(ReadOnlySpan<char> digits, bool negative, int offset) =>
         long.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out var magnitude)
-            && (negative ? -magnitude : magnitude) is var value and >= int.MinValue and <= int.MaxValue
-            ? (int)value
+            && (negative ? -magnitude : magnitude) is >= int.MinValue and <= int.MaxValue
+            ? negative ? -(double)magnitude : magnitude
             : throw new ParseException($"integer literal '{(negative ? "-" : string.Empty)}{digits}' at {offset} is out of range.", offset);
 }
