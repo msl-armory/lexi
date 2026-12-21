@@ -43,6 +43,8 @@ public sealed class MathParserTrailingInputTests(Parser parser)
     [InlineData("-1.5", -1.5)]
     [InlineData("-1e3", -1000)]
     [InlineData("--(1)", 1)]
+    [InlineData("1 / -0", double.NegativeInfinity)]
+    [InlineData("1 / --0", double.PositiveInfinity)]
     public void Parse_UnaryMinus_Negates(string source, double expected) =>
         Assert.Equal(expected, parser.Parse(source).Evaluate());
 
