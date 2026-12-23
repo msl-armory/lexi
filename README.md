@@ -79,5 +79,11 @@ ILexer lexer = VocabularyBuilder.Create()
 - **How fast?** See [Benchmarks](https://github.com/msl-armory/lexi/wiki/Benchmarks) for both lexers and Superpower on a SQL vocabulary.
 - **Upgrading?** See [Upgrading](https://github.com/msl-armory/lexi/wiki/Upgrading) for v2 to v3, v3 to v4, and v4 to v5.
 
+## Contributing
+
+[CONTRIBUTING](https://github.com/msl-armory/lexi/blob/main/CONTRIBUTING.md) says how to build and test Lexi, and what a pull request needs. Report a vulnerability privately, as [SECURITY](https://github.com/msl-armory/lexi/blob/main/SECURITY.md) describes.
+
+[ARCHITECTURE](https://github.com/msl-armory/lexi/blob/main/ARCHITECTURE.md) explains how the parts fit together. [GOVERNANCE](https://github.com/msl-armory/lexi/blob/main/GOVERNANCE.md) says how decisions are made, and [ACCESSIBILITY](https://github.com/msl-armory/lexi/blob/main/ACCESSIBILITY.md) says how to report a barrier. Everyone who takes part follows the [code of conduct](https://github.com/msl-armory/lexi/blob/main/CODE_OF_CONDUCT.md).
+
 ---
 [Repository](https://github.com/msl-armory/lexi) · [NuGet](https://www.nuget.org/packages/MSL.Lexi/) · [MIT License](https://github.com/msl-armory/lexi/blob/main/LICENSE) · [Report an issue](https://github.com/msl-armory/lexi/issues)

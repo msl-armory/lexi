@@ -1,0 +1,2 @@
+# Shell can't run a hook that has CRLF line endings.
+.githooks/* text eol=lf
