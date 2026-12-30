@@ -62,6 +62,25 @@ public sealed class SourceTests
     public void Remaining_OffsetPastEnd_ReturnsEmpty() =>
         Assert.Equal(string.Empty, new Source("ab", 5).Remaining());
 
+    [Theory]
+    [InlineData("", 0, 1, 1)]
+    [InlineData("abc", -1, 1, 1)]
+    [InlineData("abc", 2, 1, 3)]
+    [InlineData("abc", 10, 1, 4)]
+    [InlineData("ab\ncd", 2, 1, 3)]
+    [InlineData("ab\ncd", 3, 2, 1)]
+    [InlineData("ab\rcd", 4, 2, 2)]
+    [InlineData("ab\r\ncd", 3, 2, 1)]
+    [InlineData("ab\r\ncd", 4, 2, 1)]
+    [InlineData("\r\n\n\r", 4, 4, 1)]
+    [InlineData("a\n\t\U0001F600x", 5, 2, 4)]
+    public void GetLineColumn_UsesAbsoluteOffsets(string text, int offset, int line, int column)
+    {
+        var source = new Source(text, 1);
+
+        Assert.Equal((line, column), source.GetLineColumn(offset));
+    }
+
     [Fact]
     public void Remaining_ReturnsTextAfterOffset()
     {

@@ -48,6 +48,28 @@ public readonly ref struct Source
     /// <summary>True when the offset is at or past the end.</summary>
     public bool IsEndOfSource => Offset >= text.Length;
 
+    /// <summary>Gets the one-based line and column at an absolute offset.</summary>
+    /// <param name="offset">A zero-based offset, clamped to the start or end of the text.</param>
+    /// <returns>The line and column in UTF-16 code units. CR, LF and CRLF each start a new line.</returns>
+    public (int Line, int Column) GetLineColumn(int offset)
+    {
+        var end = Math.Clamp(offset, 0, text.Length);
+        var line = 1;
+        var start = 0;
+        while (text[start..end].IndexOfAny('\r', '\n') is var next && next >= 0)
+        {
+            start += next + 1;
+            if (text[start - 1] == '\r' && start < end && text[start] == '\n')
+            {
+                start++;
+            }
+
+            line++;
+        }
+
+        return (line, end - start + 1);
+    }
+
     /// <summary>The text from the offset on.</summary>
     public string Remaining() => text[Math.Min(Offset, text.Length)..].ToString();
 

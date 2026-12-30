@@ -53,6 +53,8 @@ while (match.Symbol.IsMatch)
 
 Each `NextMatch` returns a `MatchResult`: the `Symbol` read and the `Source` to continue from. The loop ends at end of source, or at a character no pattern matches. The lexer returns every match, whitespace and comments included; the caller decides which tokens to skip.
 
+For a diagnostic, `var (line, column) = match.Source.GetLineColumn(match.Symbol.Offset);` converts the symbol's zero-based offset to a one-based line and column. CR, LF and CRLF each count as one line break. Columns count UTF-16 code units, just like offsets.
+
 ## State machine lexer
 
 `BuildDfa()` compiles every pattern into one state machine and returns a `DfaLexer`. The time to read a token depends on the token's length, not on how many patterns the vocabulary holds. `Lexer` and `DfaLexer` both implement `ILexer`.
